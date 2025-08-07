@@ -1,0 +1,29 @@
+<!DOCTYPE struts PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+ "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+<struts>
+  <package name="default" extends="struts-default">
+    
+  <action name="userList" class="com.example.struts.action.EmployeeAction" method="list">
+  <result>list.jsp</result>
+</action>
+
+    <action name="add" class="com.example.struts.action.EmployeeAction" method="add">
+      <result name="success" type="redirect">list</result>
+      <result name="input">add.jsp</result>
+    </action>
+
+    <action name="edit" class="com.example.struts.action.EmployeeAction" method="edit">
+      <result name="success">edit.jsp</result>
+    </action>
+
+    <action name="update" class="com.example.struts.action.EmployeeAction" method="update">
+      <result type="redirect">list</result>
+    </action>
+
+    <action name="delete" class="com.example.struts.action.EmployeeAction" method="delete">
+      <result type="redirect">list</result>
+    </action>
+
+  </package>
+</struts>

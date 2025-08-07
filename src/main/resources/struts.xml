@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<struts xmlns="http://struts.apache.org/schema/struts"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://struts.apache.org/schema/struts 
+                            https://struts.apache.org/schema/struts/struts-2.5.32.xsd">
+ <package name="default" namespace="/" extends="struts-default">
+
+    <action name="userList" class="com.example.struts.action.EmployeeAction" method="list">
+      <result>list.jsp</result>
+    </action>
+
+    <action name="add" class="com.example.struts.action.EmployeeAction" method="add">
+      <result name="success" type="redirect">userList</result>
+      <result name="input">add.jsp</result>
+    </action>
+
+    <action name="edit" class="com.example.struts.action.EmployeeAction" method="edit">
+      <result name="success">edit.jsp</result>
+    </action>
+
+    <action name="update" class="com.example.struts.action.EmployeeAction" method="update">
+      <result type="redirect">userList</result>
+    </action>
+
+    <action name="delete" class="com.example.struts.action.EmployeeAction" method="delete">
+      <result type="redirect">userList</result>
+    </action>
+
+  </package>
+</struts>
